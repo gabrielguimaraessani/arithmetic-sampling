@@ -1,0 +1,42 @@
+{
+  "title": "Arithmetic Sampling and Noise Amplification along Quadratic Irrational Orbits",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Guimarães, Gabriel Magalhães Nunes",
+      "orcid": "0000-0001-6289-2233"
+    }
+  ],
+  "description": "<p>We study worst-case amplification in recovering the highest harmonic from an exact anchor and a noisy irrational rotation orbit. The interpolation formula pairs Sudler products at complementary indices. For period-two continued fractions with digits m and 2 we obtain uniform estimates around even-index convergents and a phase representation of the log gain below the denominator of index 2h with remainder O(h log(2m)). Uniform even sample counts yield a convolution law for fixed h as m grows and a Gaussian limit when h also grows with sqrt(h) log(2m) = o(m).</p><p>Version 1.0.0, released on 2026-12-29 under CC-BY-4.0. The archive includes the English manuscript, editable LaTeX source, figures, verification programs and reference data. Generative AI assisted with mathematical derivations, exposition, code generation and checks.</p>",
+  "keywords": [
+    "trigonometric interpolation",
+    "Sudler products",
+    "continued fractions",
+    "quadratic irrationals",
+    "noise amplification"
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25662718",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25728463",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/gabrielguimaraessani/arithmetic-sampling/tree/v1.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Mathematical preprint, version 1.0.0, released on 2026-12-29. English version. License: CC-BY-4.0. ORCID 0000-0001-6289-2233. Generative AI assisted with mathematical derivations, exposition, code generation and checks."
+}

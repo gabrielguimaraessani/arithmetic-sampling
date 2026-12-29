@@ -1,0 +1,288 @@
+\section{Noise amplification on either side of a convergent}
+\label{sec:orbits-new}
+
+Let $d\ge1$ be an integer and $f(x)=P(x)/(1+x^2)^d$ with real coefficients and $\deg P<2d$.
+Setting $x=-\cot(\phi/2)$ identifies these functions with the real
+trigonometric polynomials $T$ of degree at most $d$ for which $T(0)=0$.
+Indeed the substitution gives the inclusion, and both spaces have dimension
+$2d$. Write the top harmonic as $\Re(Ce^{id\phi})$.
+The reduced space consists of constants plus proper rational functions
+with denominator $(1+x^2)^{d-1}$. It corresponds to all real trigonometric
+polynomials of degree at most $d-1$, including constants when $d=1$.
+The optimal uniform error on the full real line after one deletion is $|C|$. Removing this harmonic attains the bound,
+and strict improvement would force at least $2d$ zeros of a nonzero
+trigonometric polynomial of degree at most $d-1$ by cyclic alternation.
+This connects the scalar
+compression question in \cite{phase} to coefficient recovery.
+
+Use an exact anchor at $0$ and $N=2d$ noisy readings at $\phi_j=2\pi j\alpha$,
+$1\le j\le N$, for an irrational $\alpha$. For $x_j=-\cot(\phi_j/2)$ the finite sites obey
+$(x_{j+1}-x_j)/(1+x_jx_{j+1})=\tan(\pi\alpha)$.
+This model permits real design parameters. 
+Let $B_N$ be the largest modulus of the change in $C$ under arbitrary
+real reading errors in the box $[-1,1]^N$. Use
+\[
+ s(x)=2|\sin(\pi x)|,\qquad
+ P_j(\beta)=\prod_{\ell=1}^j s(\ell\beta),\qquad
+ P_j=P_j(\alpha),\qquad P_0=1 .
+\]
+The subscripted $P_j$ denote Sudler products. With $z_j=e^{2\pi i j\alpha}$,
+the polynomial $z^d T(\phi)$ in $z=e^{i\phi}$ has leading coefficient $C/2$.
+Lagrange interpolation gives weight $2z_j^d/\prod_{\ell\ne j}(z_j-z_\ell)$
+for reading $j$, with $\ell$ ranging from $0$ to $N$.
+Its modulus is $2/(P_jP_{N-j})$, and its argument modulo $\pi$
+is $\pi j\alpha$ plus an offset independent of $j$.
+Projecting in every direction and choosing the signs of the errors gives
+\begin{equation}
+ B_N=2\max_{\theta\in\mathbb R}
+ \sum_{j=1}^N\frac{|\cos(\pi j\alpha-\theta)|}{P_jP_{N-j}} .
+ \label{eq:orbit-full}
+\end{equation}
+This is also the sharp perturbation bound for $|C|$ over all targets, by
+taking the zero target for equality. A change of $N$ here changes the target
+degree. An estimator for a fixed degree can ignore excess observations.
+
+\section{A uniform shift estimate}
+
+Take $\alpha=[0;\overline{m,2}]$ with $m$ a positive integer, and write
+$p/q$ for its convergent of index $2n$, with $n\ge1$ and $q_0=1$.
+Then $q$ is odd, $q\ge 2m+1$ and $p\ge2$. Set
+\[
+ e_m=\frac{\log m}{m},\qquad W_r=\sum_{h=0}^r\frac1{P_h P_{r-h}} .
+\]
+All asymptotic estimates below take $m\to\infty$. Their constants are
+independent of $n$. The notation $O_\varepsilon$ permits dependence on the
+fixed number $\varepsilon\in(0,1)$.
+
+\begin{theorem}\label{thm:orbit-rshift}
+Uniformly for odd $1\le r\le(1-\varepsilon)m$,
+\begin{align}
+ B_{q-1}&=\frac4\pi+O(e_m), \label{eq:orbminusone}\\
+ B_{q+r}&=
+ \frac{m(2W_r-P_r^{-1})+2W_r\log(q/m)}{\pi}
+ \bigl(1+O_\varepsilon(e_m)\bigr).
+ \label{eq:orbplus}
+\end{align}
+In particular, for each fixed positive odd $r$,
+\[
+ B_{q+r}=\frac{(m/\pi)^r}{\pi r!}
+ \bigl((2-2^{-r})m+2\log(q/m)\bigr)\bigl(1+O_r(e_m)\bigr).
+\]
+For $r=1$ the leading term is
+$(3m^2+4m\log(q/m))/(2\pi^2)$.
+\end{theorem}
+
+\begin{proof}
+Set $\beta=p/q$. The continued fraction recursions give
+\[
+ 0<\alpha-\beta<1/(mq^2),\qquad
+ q(q\alpha-p)=1/(m+O(1)),\qquad
+ \alpha,\beta=1/(m+O(1)).
+\]
+Aistleitner and Borda \cite[Proposition 3 and equation (17)]{ab}
+give the following transfer for $0\le j<q$, since
+the next partial quotient is $m$ and the largest previous digit is $m$
+for $m\ge2$:
+\[
+ P_j=P_j(\beta)(1+O(e_m)),\qquad
+ P_jP_{q-1-j}=q(1+O(e_m)).
+\]
+The second estimate also follows by reflection of the rational grid.
+In \eqref{eq:orbit-full} at $N=q-1$, replacing $j\alpha$ by $j\beta$
+changes the individual absolute cosines by $O(1/(mq))$.
+The full grid average of these absolute cosines is $2/\pi+O(1/q)$ uniformly
+in direction. Removing the anchor costs at most $1/q$, proving
+\eqref{eq:orbminusone}.
+
+\medskip
+\noindent\textbf{Concentration of the short products.}
+For the rest of the proof put
+\[
+ a_h=\frac1{P_h(\beta)P_{r-h}(\beta)},\qquad
+ W=\sum_{h=0}^r a_h,\qquad
+ L_h=\left|\log\frac{r-h+1}{h+1}\right|,\qquad T_h=(1+L_h)e^{L_h/2}.
+\]
+We will use
+\begin{equation}
+ \sum_{h=0}^r a_h(h-r/2)^2\ll_\varepsilon W r\log(2r),\qquad
+ \sum_{h=0}^r a_h T_h\ll_\varepsilon W.
+ \label{eq:orbconc}
+\end{equation}
+In fact $a_h=a_{r-h}$ and
+$a_{h+1}/a_h=\sin(\pi(r-h)\beta)/\sin(\pi(h+1)\beta)$.
+For $h<(r-1)/2$ this ratio equals $(1+z)/(1-z)$ with
+\[
+ z=\frac{\tan(\pi\beta((r-1)/2-h))}{\tan(\pi\beta(r+1)/2)}\in(0,1).
+\]
+As $(r+1)\beta\le 1-\varepsilon/2$ for large $m$,
+the log ratio is at least $c_\varepsilon((r-1)/2-h)/(r+1)$
+for a constant $c_\varepsilon>0$.
+Summation and symmetry give
+$a_h/W\le C_\varepsilon\exp(-c'_\varepsilon(h-r/2)^2/r)$.
+For the first estimate in \eqref{eq:orbconc} split at distance
+$K_\varepsilon\sqrt{r\log(2r)}$ with $K_\varepsilon$ sufficiently large.
+For the second, $T_h$ is bounded on the middle half of the indices,
+and its polynomial growth outside is absorbed by the exponential tail.
+
+\medskip
+\noindent\textbf{Endpoint weights.}
+At $N=q+r$, the indices $j=h$ for $1\le h\le r$ and $j=q+h$ for
+$0\le h\le r$ form the two endpoint groups.
+One has $P_q=(2\pi/m)(1+O(e_m))$. For $0\le h\le r$,
+\[
+ \frac{P_{q+h}}{P_q P_h}
+ =\prod_{\ell=1}^h\frac{s(\ell\alpha+q\alpha-p)}{s(\ell\alpha)}
+ =1+O_\varepsilon(\log(2r)/q),
+\]
+since $s(\ell\alpha)\gg_\varepsilon\ell/m$ and
+$q\alpha-p\ll1/(mq)$. The total weight before projection is therefore
+$(m/\pi)(2W-a_0)(1+O_\varepsilon(e_m))$.
+Take $\theta_0=\pi r\beta/2$. For either index representing $h$ the
+projection loses at most a fraction
+$O((h-r/2)^2/m^2+(mq)^{-2})$. Equation \eqref{eq:orbconc}
+bounds its aggregate relative loss by $O_\varepsilon(e_m)$.
+This one direction will also work for the interior.
+
+\medskip
+\noindent\textbf{Interior weights on the grid.}
+For $r+1\le j\le q-1$, reflection at $j-r-1$ and transfer of the quotient
+$P_{j-r-1}/P_j$ turn the unprojected weight into
+\[
+ \frac{2}{q}D(j\beta)(1+O(e_m)),\qquad
+ D(x)=\prod_{\ell=0}^r s(x-\ell\beta)^{-1}.
+\]
+The grid consists of all residues $k/q$ except the $r+1$ centers $h\beta$,
+$0\le h\le r$. The angle error from replacing $j\alpha$ by $j\beta$ is
+$O(1/(mq))$. In the cell of center $h\beta$ write
+$x=h\beta+b/q$ modulo one, with $b$ an integer, $-p/2<b\le p/2$, $b\ne0$.
+The half-open convention assigns a midpoint to just one cell.
+With $u=b/p$ we have
+\[
+ D(x)=\frac{a_h}{s(b/q)}\,V_h(u),\quad
+ V_h(u)=
+ \prod_{i=1}^{h}\frac{\sin(\pi i\beta)}{\sin(\pi(i+u)\beta)}
+ \prod_{i=1}^{r-h}\frac{\sin(\pi i\beta)}{\sin(\pi(i-u)\beta)}.
+\]
+Uniformly on $|u|\le1/2$, Taylor expansion gives, with $H_k$ the harmonic
+sum and $H_0=0$,
+\[
+ \log V_h(u)=u(H_{r-h}-H_h)+O_\varepsilon(|u|),\qquad
+ |V_h(u)-1|\ll_\varepsilon |u| T_h .
+\]
+Indeed $\pi\beta\cot(\pi i\beta)=1/i+O_\varepsilon(i\beta^2)$,
+and the second derivative of the log sine in the shifted index is
+$O_\varepsilon(i^{-2})$. Summing these bounds and using
+$|H_{r-h}-H_h|\le L_h+O(1)$ gives the assertions.
+The grid sum of $1/(q s(b/q))$ within a cell is
+$(\log p)/\pi+O(1)$, since $1/(q s(b/q))=1/(2\pi |b|)+O(|b|/q^2)$.
+With an extra factor $|u|$ this sum is $O(1)$.
+Consequently the unprojected contribution from these cells, before
+the relative transfer error, is
+\[
+ \frac{2}{\pi}W\log p+O_\varepsilon(W).
+\]
+In direction $\theta_0$ the grid projection loss per unit weight is
+$O(((h-r/2)^2+1)/m^2)$. Apply this bound to the main cell terms,
+and bound the remainder absolutely using \eqref{eq:orbconc}. The total
+loss is $O_\varepsilon(W+e_m W\log p)$.
+
+\medskip
+\noindent\textbf{Remaining grid points.}
+On the outer arc beyond these cells, symmetry gives
+$D(x)=\prod_{\ell=0}^r s(y+\ell\beta)^{-1}$
+for $\beta/2\le y\le (1-r\beta)/2$, with $qy$ integral.
+Pair indices from $2$ through $r$ whose sum is $r+2$.
+For each such pair,
+\[
+ \sin(A+Y)\sin(B+Y)-\sin A\sin B
+ =\sin Y\sin(A+B+Y)\ge0
+\]
+with $A,B$ the corresponding index angles and $Y=\pi y$, since
+$(r+2)\beta+y\le1$ for large $m$. The same inequality with $A=B$
+handles a central singleton. The remaining two factors have
+$s(y),s(y+\beta)\gg y$. Hence $D(x)\ll a_0\beta/y^2$.
+The normalized sum of these bounds is
+$O(a_0\beta q\sum_{b\ge p/2}b^{-2})=O(a_0)$.
+This completes the upper bound by dropping projections, and the lower
+bound by using $\theta_0$ and discarding the remaining points.
+
+Finally $W=W_r(1+O(e_m))$, $a_0=P_r^{-1}(1+O(e_m))$ and
+$\log p=\log(q/m)+O(1/m)$. The additive error $O_\varepsilon(W)$
+is absorbed by the endpoint contribution of order $mW$.
+This proves \eqref{eq:orbplus}. For fixed $r$, use
+$P_h=(2\pi/m)^h h!(1+O_r(1/m))$ for $h\le r$ and the binomial sum.
+\end{proof}
+
+\section{Logarithmic profiles at linearly growing offsets}
+Let
+\[
+ G(t)=-2\int_0^{t/2}\log(2\sin(\pi u))\,du,\qquad 0\le t\le1 .
+\]
+The next estimates describe the entire interior of the two offset ranges.
+They distinguish a profile for the harmonic recovery functional from a
+statement about individual Sudler products.
+
+\begin{corollary}\label{cor:orbit-logprofile}
+Uniformly in the range of Theorem~\ref{thm:orbit-rshift}, for $t=r/m$,
+\[
+ \log\!\left(\frac{B_{q+r}}{m+\log(q/m)}\right)
+   =mG(t)+O_\varepsilon(\log m),\qquad
+ \log B_{q-r}=mG(1-t)+O_\varepsilon(\log m).
+\]
+On $[0,1]$ the continuous upper and lower profiles have their maxima
+at $t=1/3$ and $t=2/3$, respectively. The asymptotic estimates are
+restricted to the indicated shifts.
+\end{corollary}
+\begin{proof}
+Write $g(x)=\log s(x)$, of period one. By unimodality in the previous
+proof, $W$ lies between the central weight and $r+1$ times that weight.
+For $h\le(r+1)/2$,
+\[
+ \log P_h(\beta)=m\int_0^{h/m}g(u)\,du+O(\log m).
+\]
+To see this, replacing $i\beta$ by $i/m$ costs $O(1/m)$ per term,
+and summing the integral errors of $\log u$ over the first $h$ cells
+costs $O(\log m)$, while $g(u)-\log u$ is smooth there.
+The factor outside $W_r$ in \eqref{eq:orbplus} is comparable to
+$m+\log(q/m)$, giving the first formula.
+
+For $N=q-r$, reflection and transfer instead give weights
+\[
+ \frac{2}{q}\prod_{\ell=1}^{r-1}s((j+\ell)\beta)\,(1+O(e_m)),
+ \qquad 1\le j\le q-r .
+\]
+The omitted indices $q-r<j<q$ give zero on this grid when $r>1$.
+Write $x=j\beta\bmod1$. Uniformly in $x$, the log of the product is at most
+\[
+ m\int_x^{x+t}g(u)\,du+O(\log m).
+\]
+Indeed replace $g$ by $\max(g,-\log m)$, whose total variation over a period
+is $O(\log m)$ and whose integral changes by $O(1/m)$.
+The Riemann sum with step $\beta$ then incurs $O(\log m)$ error in the
+unnormalized sum. Replacing $(r-1)\beta$ by $t$ moves the endpoint by
+$O(1/m)$, and $1/\beta=m+O(1)$.
+Among arcs of length $t$ the integral is maximal when centered at $1/2$,
+by symmetry and monotonicity of $g$ on $(0,1/2)$. This integral equals
+$G(1-t)$ because $\int_0^1 g=0$, the classical log-sine integral
+(obtained by the double-angle formula).
+For a lower bound, take grid points with $|x-(1-t)/2|\le1/m$.
+There are $\gg q/m$ such points, and the entire arc stays uniformly away
+from integers for large $m$ depending on $\varepsilon$.
+None of these points is omitted, and the Riemann estimate holds on both
+sides with error $O_\varepsilon(1)$. Projection along $\pi(1-t)/2$ keeps
+at least half their weights. The resulting factor of order $1/m$ costs
+$O(\log m)$ on the log scale. Finally $G'(t)=-\log(2\sin(\pi t/2))$.
+\end{proof}
+
+\paragraph{Finite checks.}
+\texttt{orbits\_check.py} compares the angular sweep with all sign
+patterns using direct complex Lagrange weights on eight small problems.
+It then computes 104 pairs of gains on either side of convergents.
+For $m=338$, $q=677$, the gains at $676$ and $678$ readings are
+approximately $1.272516$ and $17635.313520$. These are degrees $338$
+and $339$ respectively. The choice $m=338$ illustrates the magnitude.
+The example uses the same parameter in two different interpolation spaces.
+
+\fig{profiles.pdf}{Left, the limiting logarithmic profiles. Right, gains at the
+first even-index convergent $q=2m+1$ for the neighboring sample counts.
+Both axes on the right use logarithmic scales.}{fig:profiles}

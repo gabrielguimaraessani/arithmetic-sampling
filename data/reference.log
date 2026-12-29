@@ -1,0 +1,26 @@
+16 1 16 max dev 0.0594105  CDF diagnostic 0.400196
+32 1 32 max dev 0.0397237  CDF diagnostic 0.330495
+64 1 64 max dev 0.0250652  CDF diagnostic 0.263953
+84 1 84 max dev 0.0206793  CDF diagnostic 0.240161
+128 1 128 max dev 0.0151882  CDF diagnostic 0.206547
+256 1 256 max dev 0.00893451  CDF diagnostic 0.158897
+338 1 338 max dev 0.00717558  CDF diagnostic 0.142571
+512 1 512 max dev 0.00514083  CDF diagnostic 0.120842
+1024 1 1024 max dev 0.00290803  CDF diagnostic 0.0910581
+2048 1 2048 max dev 0.00162303  CDF diagnostic 0.0681352
+4096 1 4096 max dev 0.000896075  CDF diagnostic 0.0506897
+8 2 152 max dev 0.288234  CDF diagnostic 0.446479
+16 2 560 max dev 0.199119  CDF diagnostic 0.31668
+32 2 2144 max dev 0.128844  CDF diagnostic 0.206145
+48 2 4752 max dev 0.0976676  CDF diagnostic 0.155814
+64 2 401 max dev 0.0698869  CDF diagnostic 0.141535
+128 2 401 max dev 0.0438925  CDF diagnostic 0.0979624
+256 2 401 max dev 0.0248926  CDF diagnostic 0.0727788
+4 3 440 max dev 0.51499  CDF diagnostic 0.639728
+6 3 1260 max dev 0.447428  CDF diagnostic 0.609323
+8 3 2736 max dev 0.394239  CDF diagnostic 0.568257
+10 3 5060 max dev 0.354533  CDF diagnostic 0.526535
+16 3 401 max dev 0.269558  CDF diagnostic 0.438609
+24 3 401 max dev 0.20735  CDF diagnostic 0.382045
+Total 27707 including 25702 across complete ranges.
+Orbit diagnostics passed for 8 exhaustive sign tests and 104 paired gain examples.

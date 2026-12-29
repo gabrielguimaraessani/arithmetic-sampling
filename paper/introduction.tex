@@ -1,0 +1,30 @@
+\section{A coefficient recovery problem}
+For a family of rational functions, removing one denominator factor
+can be expressed as dropping a highest harmonic after changing variables.
+This suggests asking how stably that harmonic can be read from a single
+orbit. The same rotation generates an ordered difference chain. A second
+question concerns the distribution of the reconstruction error as the
+degree varies.
+
+Austin and Trefethen \cite{austin} study interpolation and quadrature
+at perturbations of an equispaced grid. We follow consecutive points
+of a rotation and measure the norm of a single coefficient functional.
+Near a denominator of a continued fraction these points can change
+from nearly equispaced to nearly coincident within two observations.
+The degree of the interpolant then also changes.
+
+The arithmetic input is the transfer estimate of Aistleitner and Borda
+\cite{ab}. Their work on maximizing a single Sudler product
+\cite{max} and Borda's distribution results \cite{dist} motivate
+the study of products with complementary indices. Here the index chosen
+in the first product also constrains the second. The main step for the
+distribution law is to find a single index approximating the best split
+on every scale.
+
+Theorem~\ref{thm:orbit-rshift} gives a relative asymptotic near a
+convergent. Theorem~\ref{thm:multiscale} covers a full interval of
+degrees on a logarithmic scale, and Theorem~\ref{thm:law} gives the
+corresponding probability laws. The family of period-two rotations and
+the rational compression problem have related antecedents in
+\cite{spectra,phase}. The quantity analyzed here is the gain in a
+noisy harmonic coefficient. All logarithms are natural.

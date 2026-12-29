@@ -1,0 +1,344 @@
+\section{The distribution of the gain between convergents}
+\label{sec:distribution}
+Choose the even sample count $N=2d$ across a whole range of degrees
+using one exact anchor. Write $\alpha=[0;\overline{m,2}]$, and use
+convergents $p_i/q_i$ starting with $p_0/q_0=0/1$. Put
+\[
+ Q_i=q_{2i},\quad \rho_i=Q_i\alpha-p_{2i}>0,\quad
+ g(x)=\log|2\sin\pi x|,\quad F(t)=\int_0^t g(x)\,dx.
+\]
+$F$ is odd and periodic since the integral over one period vanishes.
+Extend the profile $G(t)=-2F(t/2)$ from $[0,1]$ periodically. Both functions have
+modulus of continuity $O(u\log(2/u))$ for $0<u\le 1/2$, by integration
+at the logarithmic singularities.
+
+\begin{theorem}[Uniform representation by phases]\label{thm:multiscale}
+For $m\ge4$, $h\ge1$ and even $2\le N<Q_h$,
+\[
+ \boxed{\quad \log B_N=m\sum_{i=0}^{h-1}G(N\rho_i)
+             +O\big(h\log(2m)\big).\quad}
+\]
+The constant is absolute. One split index suffices to realize
+all phase maxima to the stated accuracy.
+\end{theorem}
+
+\subsection{Uniform expansion of a product}
+For every $0\le n<Q_h$, we first prove
+\begin{equation}\label{eq:product-exp}
+ \log P_n=m\sum_{i=0}^{h-1}F(n\rho_i)+O(h\log(2m)).
+\end{equation}
+Put $Q=Q_i$, $p=p_{2i}$, $D=q_{2i-1}$ with $q_{-1}=0$,
+$\beta=[0;2,m,2,\ldots]=1/(2+\alpha)$, and $\kappa=Q\rho_i$.
+The continued fraction identities give
+\[
+ Q_{i+1}=(2m+1)Q+2D,\quad 0\le D/Q<1/2,\qquad
+ \kappa=(m+\beta+D/Q)^{-1}.
+\]
+
+We first give a cancellation estimate for the nonzero residues.
+Here $\operatorname{Var}$ denotes total variation.
+\begin{lemma}[Cancellation under inverse permutation]
+For $Q=Q_i>1$ let $r(k)$ be the unique integer in $[1,Q-1]$
+with $pr(k)\equiv k\bmod Q$. Write
+$c_k=(\pi/Q)\cot(\pi k/Q)$. For $f$ of bounded variation on $[0,1]$,
+\[
+ \left|\sum_{k=1}^{Q-1}c_k f(r(k)/Q)\right|
+ \ll \operatorname{Var}(f)\log(2m).
+\]
+\end{lemma}
+\begin{proof}
+We have $r(k)/Q=\{-kD/Q\}$, and $D/Q$ has the reversed finite
+continued fraction $[0;2,m,\ldots,2,m]$ by the denominator recurrence.
+Pair $k$ with $Q-k$. On the first half the multiplier of $c_k$ is
+$H(\{kD/Q\})$ for $H(x)=f(1-x)-f(x)$. It has integral zero,
+variation at most $2\operatorname{Var}(f)$ and supremum norm at
+most $\operatorname{Var}(f)$.
+
+For $1\le L<Q$, the sum of the first $L$ values of $H(\{kD/Q\})$ is
+$O(\operatorname{Var}(f)m\log(2L))$. Indeed for every convergent
+denominator $s$ of $D/Q$, any block of $s$ consecutive iterates
+is within circular distance $1/s$ term by term of a translated
+$s$-point grid, by using the convergent as the increment and retaining
+the starting phase. The discrepancy in counts for any interval is
+therefore bounded by an absolute constant. Summation by parts for
+functions of bounded variation gives a block sum of
+$O(\operatorname{Var}(f))$. Greedy decomposition of $L$ in those
+denominators uses at most $m$ blocks per denominator and $O(\log(2L))$
+denominators, since they grow at least by a factor of two every two steps.
+
+For $k\le m$ use $0<c_k\le 1/k$ directly on the first half.
+On its remainder use partial summation with
+$|c_{k+1}-c_k|\ll k^{-2}$ on internal steps. The resulting bound,
+apart from $\operatorname{Var}(f)$, is
+$O(\log(2m)+m\sum_{k>m}\log(2k)/k^2)=O(\log(2m))$.
+\end{proof}
+
+\paragraph{Removing one scale.} For $0\le n<Q_{i+1}/2$, write $n=aQ+b$, $0\le b<Q$.
+Then $0\le a\le m$. We claim
+\begin{equation}\label{eq:peel}
+ \log P_n=\log P_b +mF(n\rho_i)+O(\log(2m)).
+\end{equation}
+In a complete block $t=0,\ldots,a-1$ the phases for $1\le r\le Q$
+are $(rp+(t+r/Q)\kappa)/Q$ modulo one. Compare with the grid
+$(rp+(t+1)\kappa)/Q$. Its log product is $g((t+1)\kappa)$ by the
+product over roots of unity. Residue zero ($r=Q$) is unchanged.
+For $1\le k\le Q-2$, put $d_k=\min(k,Q-k)$.
+If $u,v\in[0,1)$ then
+\[
+ g((k+u)/Q)-g((k+v)/Q)=(u-v)c_k+O(|u-v|/d_k^2),
+\]
+by the bound on the second derivative throughout the interval of
+shifts. For $u=(t+r(k)/Q)\kappa$ and $v=(t+1)\kappa$, summing
+the linear terms costs $O(\kappa\log(2m))$ by the lemma with
+$f(x)=x-1$. Omitting $k=Q-1$ from this linear sum costs
+$O(\kappa)$ since $|c_{Q-1}|\le1$. The remainders sum to $O(\kappa)$.
+For $k=Q-1$ the original difference is $O(\kappa/(1-v))$
+by the first derivative bound. Summing over the complete blocks
+costs $O(\log(2m))$, since $a\kappa\le1$ and
+$\sum_{s=1}^a\kappa/(1-s\kappa)\ll\log(2m)$.
+For $Q=1$ the comparison is exact.
+
+Furthermore
+$\sum_{s=1}^a g(s\kappa)=mF(a/m)+O(\log(2m))$.
+Integrate on the mesh of step $\kappa$. The first interval has bounded
+error after division by $\kappa$. On the remaining intervals the total
+variation is $O(\log(2m))$, since $1-m\kappa\gg 1/m$.
+Replacing $1/\kappa$ by $m$ and the endpoint by $a/m$ gives the estimate.
+
+For the incomplete block compare its first $b$ factors with $P_b$.
+Restrict to $r(k)\le b$.
+The shifts $u=(a+r(k)/Q)\kappa$ and $v=(r(k)/Q)\kappa$
+differ by $a\kappa\le1$. For $k\le Q-2$ they lie in $[0,2)$
+and in fact $u\le1+\kappa\le5/4$, so the same derivative estimate
+holds there with an absolute constant. Use the lemma with
+$f(x)=\mathbf 1_{\{x\le b/Q\}}$ to bound the linear terms by
+$O(\log(2m))$. Omitting the final residue costs $O(1)$ in this
+linear sum, and the remainders sum to $O(1)$.
+If $Q>1$, this residue occurs at $r=D$, since $pD\equiv-1\bmod Q$.
+Even when $a=m$ its remaining gap in grid units is at least
+$1-(m+D/Q)\kappa=\beta\kappa$. Its log error is $O(\log(2m))$.
+For $Q=1$ there is no incomplete block.
+Finally $n\rho_i=a/m+O(1/m)$, proving \eqref{eq:peel}.
+
+For the other half set $Q'=Q_{i+1}$ and $n'=Q'-1-n$.
+By the uniform transfer estimate and grid reflection already used above,
+$\log P_n+\log P_{Q'-1-n}=\log Q'+O(\log(2m)/m)$.
+For $0\le j\le i$,
+$(Q'-1)\rho_j\equiv Q_j\rho_{i+1}-\rho_j\pmod1$.
+The sum over $j$ of the changes in $mF$ caused by these shifts is
+$O(\log(2m))$, since $Q_{j+1}\ge(2m+1)Q_j$ and the shifts are
+$O((Q_j/Q'+1/Q_j)/m)$. For the lower half, replacing $b$ by $n$ in the
+previous phases $j<i$ also costs $O(\log(2m))$ in total, since
+$(n-b)\rho_j\equiv aQ_j\rho_i\bmod1$ and $aQ_j\rho_i\le Q_j/Q_i$.
+For both bounds sum the geometric estimates using the modulus of
+continuity above. Put $E_i(n)=\log P_n-m\sum_{j<i}F(n\rho_j)$ for $n<Q_i$.
+On the lower half $E_{i+1}(n)=E_i(b)+O(\log(2m))$.
+On the upper half $E_{i+1}(n)=\log Q_{i+1}-E_i(b')+O(\log(2m))$,
+where $b'$ is the remainder of $Q_{i+1}-1-n$ modulo $Q_i$.
+Thus $A_i=\max_{0\le n<Q_i}|E_i(n)-\tfrac12\log Q_i|$ satisfies
+\[
+ A_{i+1}\le A_i+\tfrac12\log(Q_{i+1}/Q_i)+O(\log(2m)).
+\]
+Since $A_0=0$ and $Q_{i+1}/Q_i\le2m+2$, this proves
+$\max_{0\le n<Q_h}|E_h(n)|\ll h\log(2m)$.
+\section{One split for all scales}
+For $0\le t<1$, $\max_{x\bmod1}\{-F(x)-F(t-x)\}=G(t)$.
+At $t=0$ the expression vanishes. Otherwise equality of the two absolute
+sines gives stationary points $t/2$ and $(1+t)/2$. On $[0,t]$ the minimum
+of $F(x)+F(t-x)$ is at $t/2$, since the derivative is negative before
+that point and positive after it. On $[t,1]$ the only interior critical
+point is a maximum. This compares the two nonsmooth endpoints as well.
+
+The interpolation formula implies
+\[
+ 2\max_{1\le j\le N}(P_jP_{N-j})^{-1}\le B_N
+ \le 2N\max_{1\le j\le N}(P_jP_{N-j})^{-1}.
+\]
+Use \eqref{eq:product-exp} and the phase maximum for the upper bound.
+For the lower bound take $l$ largest with $Q_l\le N$, put
+$\kappa_i=Q_i\rho_i$, and choose
+\[
+ j=\sum_{i=0}^{l}a_i Q_i,\qquad
+ a_i=\left\lfloor\frac{\{N\rho_i\}}{2\kappa_i}\right\rfloor.
+\]
+Here braces indicate fractional part. Put $a_i=0$ for $i>l$.
+For any integers $0\le d_u\le 2m$ with finitely many nonzero terms,
+\[
+ \left\|\left(\sum_u d_u Q_u\right)\rho_i-d_i\kappa_i\right\|
+ \le 2m\left(\rho_i\sum_{u<i}Q_u
+            +Q_i\sum_{u>i}\rho_u\right)
+ \le \frac{2}{m}.
+\]
+Indeed $Q_u\rho_i\equiv Q_i\rho_u\bmod1$, $\rho_u\le1/(mQ_u)$,
+and the double bars denote distance to the nearest integer, and the two geometric tails use $Q_{u+1}/Q_u\ge 2m+1$.
+This estimate applies both to the split digits, bounded by $(m+1)/2$,
+and to the random digits in the fixed-$h$ argument below.
+
+The last summand $a_lQ_l$ in the choice of $j$ is at most $N/2$,
+and earlier ones sum to at most $(m+1)Q_l/(4m)$ by geometric growth.
+Replace $j=0$ by $1$ if needed. For each $i\le l$, the terms of lower
+index have total phase $O(1/m)$. For $u>i$ use
+$Q_u\rho_i\equiv Q_i\rho_u\bmod1$ to bound the sum of higher terms
+by $O(1/m)$ as well. The digit of index $i$ misses the prescribed half phase by
+at most $\kappa_i$. The possible replacement by $1$ also costs $O(1/m)$.
+At indices $i>l$ both $N\rho_i$ and $j\rho_i$ are $O(1/m)$.
+Thus each phase attains its individual upper bound within
+$O(\log(2m)/m)$. Since $\log(2N)=O(h\log(2m))$, this proves
+Theorem~\ref{thm:multiscale}.
+
+\section{A convolution law and a Gaussian regime}
+\begin{theorem}\label{thm:law}
+Choose $N$ uniformly among positive even integers below $Q_h$.
+For fixed $h$ and $m\to\infty$,
+\[
+ \frac{\log B_N}{m}\ \Longrightarrow\
+ X_h=\sum_{i=1}^{h}G(U_i),\qquad U_i\ \text{independent uniform on }[0,1].
+\]
+The same limit holds on either of the intervals
+$q_{2h-1}\le N<q_{2h}$ and $q_{2h-2}\le N<q_{2h-1}$, using even indices.
+For uniform positive even $N<Q_h$, if $h\to\infty$ with $\sqrt h\log(2m)=o(m)$, then
+\[
+ \frac{\log B_N/m-h\mu}{\sqrt{h}\,\sigma}\Longrightarrow
+ \mathcal N(0,1),\qquad
+ \mu=\frac{7\zeta(3)}{4\pi^2},\quad
+ \sigma^2=\frac{\pi^2}{180}-\mu^2 .
+\]
+\end{theorem}
+\begin{proof}
+First generate $N=\sum_{i<h}d_iQ_i$ with independent digits uniform
+on $\{0,\ldots,2m-1\}$. The representation is injective and has
+$N<Q_h$ by $Q_{i+1}\ge(2m+1)Q_i$. Since $Q_h\le(2m+2)^h$, the fraction
+of missing integers is $O(h/m)$. Round $d_0$ down to its even pair
+base and choose the unique low bit making $N$ even. This preserves
+uniformity on the even part of the digit set. Removing zero and filling
+the omitted range costs total variation $O(h/m)$.
+As in the split argument, $N\rho_i$ modulo one differs from $d_i/m$
+by $O(1/m)$ in circular distance, including the one-bit change.
+Before that change the digit residues modulo $m$ are independent and uniform.
+Adding uniform jitter independently on cells of length $1/m$ couples
+them to the $U_i$. Thus, outside an event of probability $O(h/m)$,
+the error in the asserted sum is $O(h\log(2m)/m)$.
+For $h\ge2$, split the top digit at $m$. Each half still has all
+residues modulo $m$ with equal probability. The lower digits together
+contribute less than $Q_{h-1}$. Thus moving the cutoff from
+$mQ_{h-1}$ to $q_{2h-1}=mQ_{h-1}+q_{2h-3}$ can affect only the block
+with top digit $m$. Omitting $[0,Q_{h-1})$ from the lower half also
+costs at most one block. Each block has probability $1/(2m)$ before
+conditioning. The two halves each have probability $1/2$, so the
+conditional coupling error is still $O(h/m)$.
+For $h=1$ one can couple each half directly to the uniform digit
+on the corresponding $m$ consecutive integers by changing parity
+within consecutive pairs, with at most one unpaired endpoint.
+Removing zero costs $O(1/m)$.
+
+On $0\le t\le1$ the Fourier series
+$G(t)=\pi^{-1}\sum_{r\ge1}\sin(\pi rt)/r^2$ follows by integrating
+the log-sine series, for example by radial regularization and dominated
+convergence. Integration and sine orthogonality give the two moments.
+
+\medskip
+\noindent\textbf{A coupling for a growing number of scales.}
+For growing $h$ we avoid discarding a full trajectory on account of one
+nonstandard digit. For the recurrence of even-index denominators only, put $Q_{-1}=1$ and $R_i=Q_i-Q_{i-1}$, so $R_0=0$.
+The two exact relations
+\[
+ Q_{i+1}=(2m+1)Q_i+R_i,\qquad
+ R_{i+1}=2mQ_i+R_i
+\]
+follow by $Q_i=2q_{2i-1}+Q_{i-1}$ for $i\ge1$ and direct checking
+at $i=0$. They give a recursive sampler for a uniform integer $Z$ in $[0,Q_h)$.
+At each step the current interval of remainders has length $Q_{i+1}$
+or $R_{i+1}$. Divide it into consecutive blocks of length $Q_i$
+and a final block of length $R_i$ if positive. Select a block with
+probability proportional to length. Its zero-based index is the digit
+$d_i$, and the remainder is sampled recursively in the selected length.
+This gives $Z=\sum_{i<h}d_iQ_i$ exactly.
+
+In either state, the first $2m$ full blocks have total conditional
+probability at least $1-1/m$. On selecting their union choose the
+index by a fresh uniform digit $D_i$ in $\{0,\ldots,2m-1\}$.
+Otherwise sample the remaining blocks and leave $D_i$ unused.
+The $D_i$ are independent and the expected count of disagreements
+between $d_i$ and $D_i$ is at most $h/m$. All $d_i\le 2m+1$,
+so the geometric phase estimates still apply with a changed
+absolute constant. Round $Z$ up to the next even integer if odd,
+and if $Z=0$ replace it by an independent uniform positive even
+integer below $Q_h$. All positive even integers have exactly two
+preimages before the zero replacement, so the resulting $N$ has
+the required law. Rounding changes each phase by at most $1/m$.
+The exceptional event $Z=0$ has probability $Q_h^{-1}$.
+
+Couple independent uniform $U_i$ to the residues of $D_i$ modulo
+$m$ by independent jitter on intervals of length $1/m$. Outside
+$Z=0$, replacing an exceptional digit in its own phase costs at most
+a constant, while the phase errors at matching digits contribute
+$O(h\log(2m)/m)$ in total. Consequently
+\[
+ \mathbb E\left|\frac{\log B_N}{m}-\sum_{i<h}G(U_i)\right|
+ \ll h\log(2m)/m+h/m+h/Q_h.
+\]
+Here the uniform phase estimate also bounds the two variables
+by $O(h)$ on the exceptional event. Dividing by $\sqrt h$ proves
+the claimed Gaussian regime under $\sqrt h\log(2m)=o(m)$ by
+Markov's inequality and the independent central limit theorem.
+\end{proof}
+
+\paragraph{Shape of the limits.}
+Let $c=G(1/3)$. Since $G'(t)=-\log(2\sin(\pi t/2))$ on $0<t<1$, the law of $G(U)$
+is atomless, supported on $[0,c]$, with density
+$\sum_{G(t)=z}|G'(t)|^{-1}$ in the interior. Its density is bounded by a
+constant times $(c-z)^{-1/2}$. Hence the twofold convolution is bounded
+by the beta integral and the same is true of each higher convolution.
+The coupling gives Kolmogorov error $O_h(\log(2m)/m)$ for fixed $h\ge2$
+and $O(\sqrt{\log(2m)/m})$ for $h=1$.
+The support is the entire interval $[0,hc]$. Near the endpoints, for fixed $h$ and $v\downarrow0$,
+\[
+ \Pr(X_h\le v)\sim\frac{v^h}{h!(\log 2)^h},\qquad
+ \Pr(X_h\ge hc-v)\sim
+ \frac{(4/\sqrt3)^{h/2}}{\Gamma(1+h/2)}v^{h/2}.
+\]
+The first estimate follows from the density limit $1/\log 2$ at zero
+and simplex volume. The second uses
+$c-G(t)\sim(\pi\sqrt3/4)(t-1/3)^2$ and ball volume.
+
+\paragraph{Scope and related work.}
+The observable is the worst error in an anchored harmonic, with the
+period digit growing. Borda \cite{dist}
+studies the distribution of individual Sudler products, and
+Aistleitner and Borda \cite{max} study their maximization via Ostrowski
+expansions. The split in the
+paired products is essential here. The argument leaves the full
+fixed-$m$, growing-$h$ law unresolved.
+
+\clearpage
+\section{Finite distribution checks}
+\texttt{distribution\_check.py} evaluated \eqref{eq:orbit-full} by traversing
+the vertices of the error polygon in angular order after a common logarithmic
+rescaling. This uses the full set of weights at every tested $N$.
+Of 27,707 observations across 24 ranges, 25,702 belong to ranges in which
+every positive even index was evaluated. For each of the five larger
+ranges the script used 401 evenly spaced indices. It tests the lower bound
+from the explicit split. The empirical cumulative distribution function (CDF) is compared
+with the limiting law. The reference CDF is computed by inverting both
+branches of $G$ and convolving discretized masses on 8,192 cells per phase.
+
+The split is chosen by exact integer comparisons to avoid roundoff
+at integer ties. As $\alpha=\sqrt{m(m+2)}/m-1$, for integers $s\ge0$ one has
+\[
+ \lfloor s\rho_i\rfloor
+ =\left\lfloor\frac{\lfloor\sqrt{(sQ_i)^2m(m+2)}\rfloor}{m}\right\rfloor
+ -s(Q_i+p_{2i}).
+\]
+The largest integer $0\le a\le N/(2Q_i)$ such that
+$\lfloor(N-2aQ_i)\rho_i\rfloor\ge\lfloor N\rho_i\rfloor$
+is exactly $a_i$. The products and distribution functions are
+evaluated numerically.
+
+\fig{phase-laws.pdf}{Empirical and limiting distribution functions. All displayed series
+use complete ranges except $h=2,m=256$ (401 indices). Estimated CDF
+distances for $h=1$ fall from 0.240 at $m=84$ to 0.051 at $m=4096$.
+For $h=2$ they are 0.206 at $m=32$ and 0.073 at $m=256$.
+Convergence can be slow. At $h=3,m=24$ the corresponding discrepancy
+is still 0.382. }{fig:phase-laws}
+The discretization is diagnostic and does not supply
+a numerical bound on the remainder or verify the growing-$h$ regime.
