@@ -12,6 +12,17 @@ authors:
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/arithmetic-sampling"
 url: "https://github.com/gabrielguimaraessani/arithmetic-sampling"
+doi: "10.5281/zenodo.25765169"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25765169"
+    description: "Version DOI for release v1.0.0 on Zenodo"
+  - type: url
+    value: "https://zenodo.org/records/25765169"
+    description: "Zenodo record for release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25765168"
+    description: "Concept DOI representing all versions on Zenodo"
 abstract: "We study worst-case amplification in recovering the highest harmonic from an exact anchor and a noisy irrational rotation orbit. The interpolation formula pairs Sudler products at complementary indices. For period-two continued fractions with digits m and 2 we obtain uniform estimates around even-index convergents and a phase representation of the log gain below the denominator of index 2h with remainder O(h log(2m)). Uniform even sample counts yield a convolution law for fixed h as m grows and a Gaussian limit when h also grows with sqrt(h) log(2m) = o(m)."
 keywords:
   - trigonometric interpolation
@@ -30,8 +41,9 @@ preferred-citation:
   year: 2026
   version: "1.0.0"
   license: CC-BY-4.0
-  notes: "Mathematics preprint, version 1.0.0, 2026-12-29. License: CC-BY-4.0."
-  url: "https://github.com/gabrielguimaraessani/arithmetic-sampling/tree/v1.0.0"
+  notes: "Mathematics preprint, version 1.0.0, 2026-12-29. License: CC-BY-4.0. Zenodo record: https://zenodo.org/records/25765169. Version DOI (v1.0.0): 10.5281/zenodo.25765169. Concept DOI (all versions): 10.5281/zenodo.25765168."
+  url: "https://doi.org/10.5281/zenodo.25765169"
+  doi: "10.5281/zenodo.25765169"
 references:
   - type: unpublished
     authors:

@@ -6,6 +6,8 @@ Rotation sampling, paired Sudler products and distribution laws for harmonic rec
 
 [Read the preprint](arithmetic-sampling.pdf) · [LaTeX source](paper/main.tex) · [Reference tables](data/) · [Tests](tests/)
 
+[Zenodo record](https://zenodo.org/records/25765169) · Version DOI (v1.0.0): [10.5281/zenodo.25765169](https://doi.org/10.5281/zenodo.25765169) · Concept DOI (all versions): [10.5281/zenodo.25765168](https://doi.org/10.5281/zenodo.25765168)
+
 We study worst-case amplification in recovering the highest harmonic from an exact anchor and a noisy irrational rotation orbit. The interpolation formula pairs Sudler products at complementary indices. For period-two continued fractions with digits m and 2 we obtain uniform estimates around even-index convergents and a phase representation of the log gain below the denominator of index 2h with remainder O(h log(2m)). Uniform even sample counts yield a convolution law for fixed h as m grows and a Gaussian limit when h also grows with sqrt(h) log(2m) = o(m).
 
 ## Quick start
